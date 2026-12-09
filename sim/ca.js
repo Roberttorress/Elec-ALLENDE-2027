@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');const {mk,asUser}=require('./lib.js');
+(async()=>{const b=await chromium.launch();const {p}=await mk(b,{iso:'2027-04-20T10:00:00-06:00',dev:'iPhone 15 Pro Max'});await asUser(p,'c1','Eduardo Leal');const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.evaluate(()=>{document.querySelectorAll('.dvbub,#dvbub').forEach(e=>e.remove());openEst({v:'sec',s:20});__sheet('max')});await p.waitForTimeout(500);await p.screenshot({path:'/tmp/ca1.png'});
+await p.click('[data-ca=edit]');await p.waitForTimeout(300);await p.fill('#ca_dir','Juárez 120, Col. Del Maestro');await p.fill('#ca_ref','Portón verde');await p.fill('#ca_resp','Doña Mary');await p.fill('#ca_t','8112223344');await p.check('#ca_ok');await p.waitForTimeout(100);await p.screenshot({path:'/tmp/ca2.png'});
+await p.click('[data-ca=pick]');await p.waitForTimeout(600);await p.click('#pick .pk-ok, #pick button.btn:not(.sec)').catch(async()=>{await p.evaluate(()=>document.querySelector('#pick button').click())});await p.waitForTimeout(700);
+console.log('guardada:',await p.evaluate(()=>JSON.stringify(caOf(20))),'vista:',await p.evaluate(()=>estv.v+' '+estv.s));
+await p.screenshot({path:'/tmp/ca3.png'});
+await p.evaluate(()=>{S.prefs.caL=true;save();__sheet('min');const c=caOf(20);view.lon=c.lon;view.lat=c.lat;view.z=16.5;reqDraw()});await p.waitForTimeout(700);await p.screenshot({path:'/tmp/ca4.png'});
+await p.evaluate(()=>{const c=CASL.find(x=>x.s===20);tab='dd';render();ddOpen(c.id)});await p.waitForTimeout(600);console.log('Día D muestra Casa Amiga:',await p.evaluate(()=>!!document.querySelector('.ddca')));
+await p.evaluate(()=>{closeModal();openEst({v:'ter'})});await p.waitForTimeout(300);await p.fill('#oq','portón');await p.waitForTimeout(300);console.log('búsqueda:',await p.evaluate(()=>$('oqr').textContent.slice(0,80)));
+console.log('errores',errs);await b.close();})();
