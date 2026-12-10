@@ -25,7 +25,7 @@ Se cambia en `PART` y `CRECE` de `tools/allende_plan.py`.
 ## Pendiente
 
 - Domicilios de casilla: `out/casillas_app.json` está vacío; las 51 casillas salen del conteo de 2024.
-- Caricatura y nombre de la mascota (hoy, un círculo con iniciales).
+- Nombre de la mascota (en la app sale como "Asistente"). La imagen está en `arte/mascota.png`; se cambia con `tools/mk_mascota.py`.
 - Tope de gastos 2027 (en 0) y propuestas (borrador).
 - En turnos rurales los traslados entre comunidades se dibujan en línea recta y cuentan en los km.
 
