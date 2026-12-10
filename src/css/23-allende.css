@@ -1,0 +1,3 @@
+/* ALLENDE 2027: nombre de la mascota sobre su globo */
+.dvnom { display: block; font-style: normal; font-size: 12px; font-weight: 800; line-height: 1.3; color: #0b4ea2; }
+@media (prefers-color-scheme: dark) { .dvnom { color: var(--acc, #8ab8f5); } }

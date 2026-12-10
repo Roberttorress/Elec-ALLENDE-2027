@@ -1,10 +1,10 @@
-/* Asistente: resumen del día, propuestas y aviso sobre el mapa. */
+/* Lalito: resumen del día, propuestas y aviso sobre el mapa. */
 
 let ov = { v: 'est' };
 (function () {
   const b = $('dvbot');
   if (!b) return;
-  b.innerHTML = DVSVG + '<span id="dvbub">¡Hola! Toca para ver cómo vamos</span>';
+  b.innerHTML = DVSVG + '<span id="dvbub">¡Hola! Soy Lalito. Toca para ver cómo vamos</span>';
   b.onclick = () => openBot();
   const obs = new MutationObserver(() => {
     if ($('modal').style.display !== 'flex') $('mbox').classList.remove('orgbox');
@@ -94,7 +94,7 @@ function propText(pr) {
 }
 const dvApply = () => document.body.classList.toggle('nodv', !!S.prefs.nodv);
 dvApply();
-/* ---------- Asistente: el resumen del día ---------- */
+/* ---------- Lalito: el resumen del día ---------- */
 function dvData() {
   const t = todayIso(),
     now = Date.now(),
@@ -230,11 +230,11 @@ function dvBrief() {
   const sd = (d) => fdate(d.fecha, { weekday: 'short', day: 'numeric', month: 'short' });
   const me = (q) => '<div class="dvme">' + q + '</div>',
     ans = (body) => '<div class="dvans"><span class="dvmini">' + DVSVG + '</span><div class="dvansb">' + body + '</div></div>';
-  /* encabezado: Asistente grande con su globo */
+  /* encabezado: Lalito grande con su globo */
   let h =
     '<div class="dvhome dv2"><div class="dvhh"><div class="dvbig">' +
     DVSVG +
-    '</div><div class="dvbub"><b>' +
+    '</div><div class="dvbub"><i class="dvnom">Lalito</i><b>' +
     sal +
     (u ? ', ' + esc(u.n.split(' ')[0]) : '') +
     '!</b><p>' +
@@ -506,7 +506,7 @@ function dvBrief() {
   anim(box.querySelector('.dvsec:not([hidden])'));
   dvBadge();
 }
-/* Asistente ya solo tiene dos caras: el resumen y las propuestas */
+/* Lalito ya solo tiene dos caras: el resumen y las propuestas */
 function openBot(v) {
   if (v && /^(est|zona|sec|per|metas|bus)$/.test(v.v)) {
     openEst(v);
@@ -527,7 +527,7 @@ function openBot(v) {
   } catch (e) {}
 }
 function botHead(msg) {
-  return '<div class="dvtop"><div class="dvhead"><div class="dvmini">' + DVSVG + '</div><div class="dvsay">' + msg + '</div></div></div>';
+  return '<div class="dvtop"><div class="dvhead"><div class="dvmini">' + DVSVG + '</div><div class="dvsay"><i class="dvnom">Lalito</i>' + msg + '</div></div></div>';
 }
 function rBot() {
   const box = $('mbox'),
@@ -715,7 +715,7 @@ function bindBot() {
     go({ v: 'prop' });
   });
 }
-/* globo y aviso sobre el botón del asistente */
+/* globo y aviso sobre el botón de Lalito */
 function dvBadge() {
   const b = $('dvbot');
   if (!b) return;

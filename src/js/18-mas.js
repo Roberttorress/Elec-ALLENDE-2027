@@ -154,7 +154,7 @@ function rMas() {
     box.innerHTML =
       '<label class="sw"><input type="checkbox" id="pnodv" ' +
       (S.prefs.nodv ? '' : 'checked') +
-      '> Mostrar al asistente en el mapa</label><button class="btn sec sm" id="pbot" style="margin-top:6px">' +
+      '> Mostrar a Lalito en el mapa</label><button class="btn sec sm" id="pbot" style="margin-top:6px">' +
       svgIc('building') +
       ' Estructura y propuestas</button>';
     const ref = $('musers');
@@ -350,7 +350,7 @@ function rMas() {
       d.querySelector('.mgb').appendChild(gs);
       tools.after(d);
     }
-    // Asistente toggle va a Ajustes
+    // Lalito toggle va a Ajustes
     const dvsw = $('pnodv') && $('pnodv').closest('label'),
       dvbox = dvsw && dvsw.parentNode;
     const aj = H('Ajustes');

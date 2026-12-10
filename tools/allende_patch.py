@@ -39,10 +39,10 @@ rep('sw.js', "ks.filter(k=>k!==V&&k!=='allende27-tiles')", "ks.filter(k=>k.start
 rep('index.html', 'Promise.all(k.map(function(x){return caches.delete(x)}))', "Promise.all(k.filter(function(x){return x.indexOf('allende27-')===0}).map(function(x){return caches.delete(x)}))")
 rep('index.html', 'Promise.all(r.map(function(x){return x.unregister()}))', "Promise.all(r.filter(function(x){return location.href.indexOf(x.scope)===0}).map(function(x){return x.unregister()}))")
 
-# ---------- 3. asistente (la mascota está pendiente) ----------
-rep('js/16-dia-d.js', 'Asígnalos por zona en Davidsito → Estructura.', 'Asígnalos por zona en Más → Estructura.')
-rep('js/18-mas.js', 'Mostrar a Davidsito en el mapa', 'Mostrar al asistente en el mapa')
-todo('botón de Davidsito', 'botón del asistente'); todo('aviso de Davidsito', 'aviso del asistente'); todo('ánimo de Davidsito', 'ánimo del asistente'); todo('Davidsito', 'Asistente')
+# ---------- 3. mascota: Lalito ----------
+todo('Davidsito → Estructura', 'Más → Estructura'); todo('Davidsito', 'Lalito')
+for a, b in [('¡Hola! Toca para ver cómo vamos', '¡Hola! Soy Lalito. Toca para ver cómo vamos'), ('\'</div><div class="dvbub"><b>\' +', '\'</div><div class="dvbub"><i class="dvnom">Lalito</i><b>\' +'), ('\'</div><div class="dvsay">\' + msg', '\'</div><div class="dvsay"><i class="dvnom">Lalito</i>\' + msg')]:
+    rep('js/15-asistente.js', a, b)
 
 # ---------- 4. candidato, partido y cargo ----------
 rep('js/14-estructura.js', 'Candidato · Diputación local', 'Candidato · Presidencia municipal de Allende'); rep('js/14-estructura.js', 'PRI · Fuerza y Corazón por Nuevo León', 'PAN · Ayuntamiento de Allende 2027')
