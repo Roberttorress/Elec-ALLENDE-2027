@@ -613,7 +613,9 @@ function ddCsv() {
 })();
 /* link del representante: lleva el WhatsApp de la sala de guerra y los partidos del acta, porque su teléfono no tiene esa configuración */
 function repLink(id) {
-  const c = { w: waNum(), p: S.dd.cfg.p.map((p) => [p.k, p.n, p.b]) };
+  const pp = S.dd.cfg.p.map((p) => [p.k, p.n, p.b]),
+    c = { w: waNum(), k: S.dd.cfg.k };
+  if (JSON.stringify(pp) !== JSON.stringify(DDP0.map((a) => [a[0], a[1], a[2]]))) c.p = pp;
   return location.origin + location.pathname + '?rep' + (id ? '=' + id : '') + '&c=' + b64e(c);
 }
 (function () {
@@ -625,6 +627,7 @@ function repLink(id) {
   const c = q.get('c') && b64d(q.get('c'));
   if (c) {
     if (c.w) S.dd.cfg.wa = c.w;
+    if (c.k) S.dd.cfg.k = String(c.k);
     if (Array.isArray(c.p) && c.p.length) S.dd.cfg.p = c.p.map((a) => ({ k: String(a[0]), n: String(a[1]), b: BLOC[a[2]] ? a[2] : 'x' }));
   }
   guardarSinHoja(true);
@@ -1378,6 +1381,7 @@ function rDD() {
         r.cas +
         ' actas</span></div></div>' +
         vTermo(r, vMeta()) +
+        (typeof ddQuickHtml === 'function' ? ddQuickHtml() : '') +
         stack(r.b) +
         blocRows(r.b);
       const mx = Math.max(1, ...S.dd.cfg.p.map((p) => r.v[p.k] || 0));
@@ -1480,7 +1484,9 @@ function rDD() {
       svgIc('clip') +
       ' Pegar lista</button><button class="btn sec sm" id="rlink">' +
       svgIc('share') +
-      ' Link para el grupo</button></div><div id="rpbox"></div></div>' +
+      ' Link para el grupo</button><button class="btn sec sm" id="rcred">' +
+      svgIc('qr') +
+      ' Credenciales</button></div><div id="rpbox"></div></div>' +
       '<h2>Lista de pasos</h2>' +
       DDCK.map((a) => {
         const ok = S.dd.ck[a[0]],
@@ -1643,6 +1649,7 @@ function rDD() {
       lk();
     };
   if ($('rlink')) $('rlink').onclick = lk;
+  if ($('rcred')) $('rcred').onclick = () => credAll();
   if ($('ctest'))
     $('ctest').onclick = () => {
       ddv = 'rep';
@@ -2131,6 +2138,7 @@ function ddEditor(box, id, mode) {
   };
   const send = (sms) => {
     read();
+    if (rp && hasActa(cg(id)) && !cg(id).lk) cset(id).lk = Date.now();
     save(true);
     const msg = ddMsg(id);
     openLink(
